@@ -1,0 +1,722 @@
+# What the servers added to the Story levels, written down from recordings of the original
+# game. The tile layout itself is not in here: it is read from the player's own copy.
+#
+# Cells are column,row from the top left, starting at 0. Directions: U D L R.
+#
+#   start c,r             where player one begins
+#   lives n / time s      a timed level has endless lives instead
+#   coins n               coins to collect before the exit opens
+#   exit c,r
+#   up LETTERS            power-ups lying in the open, in reading order (see ITEMS)
+#   hide LETTERS          contents of the breakable blocks, or - for none at all. The kinds were
+#                         seen, the amounts worked out from how many of the opened blocks held
+#                         them (an O block swallows what it is dealt, so count it as well)
+#   put X c,r ...         extra objects; o is a breakable block, O one that is always
+#                         empty, ~ cracked floor
+#   way LETTERS           directions of the one-way tiles, in reading order
+#   pad c,r ...           where the jump pads lead, in reading order
+#   gold c,r ...          golden tiles, in the order they have to be reached
+#   warp c,r c,r          two teleporters that lead to each other
+#   foe c,r ...           contestants
+#   dog/mega/hornet/dragon/grasshopper/scorpion/snail wait c,r ...
+#                         robots and the route they walk; wait is in 0.1 s
+#   dog/... D c,r         a robot that stands still and faces D
+#   turret DIRS wait reach c,r ...
+#   flip c,r AB s ...     a one-way tile that keeps turning between two directions
+#   carry c,r s:c,r ...   an item that glides along a route once, or for ever if the route
+#                         ends where it began
+#   switch c,r X c,r ...  what changes when the switch is bombed, and back the next time;
+#                         X is . floor, H wall, _ hole, o block, ~ cracked floor, a one-way
+#                         tile U D L R or >c,r jump pad to that cell
+#   switch c,r+c,r X ...  switches that work together: hitting any of them turns them all
+#
+# Popups, in the order they appear. Texts are numbers in the game's own list. The match
+# starts with "Ready, go!" after the last one.
+#
+#   say WHO n n ...       a message to close, by host, pain, boom, ...
+#   goal n[/title] WHEN   the dark box that says what to do
+#   then WHEN             nothing on the screen for a while
+#   play                  the match starts here instead, with the clock standing still until
+#                         the last popup
+# WHEN is what has to happen before the next one: at c,r / bombs n (lying around) / items n
+# (at most so many power-ups left in the open) / safe (from all bombs) / thrown (carrying no
+# bomb) / time n (in 0.1 s). With several of them the first one to come true is enough.
+# Also: mark c,r makes a cell flash, freeze stops the bombs. Up to the last step with "bombs"
+# the player can drop bombs only in the steps that have it.
+
+[J 1-1]
+# In the original, 3,6 and 5,6 and 7,6 flash for 1.4 s before their box comes. Left out: whoever is
+# faster would have to wait for that time to pass, with an empty cell still flashing.
+start 4,10
+lives 0
+up SP
+hide BB
+put O 1,7
+dog L 11,5
+dog L 9,9
+mega R 1,1
+scientist D 3,1
+say host 2366 mark 9,9
+goal 1279 mark 1,8 at 1,8
+then mark 1,7 time 14
+goal 2276/631 mark 1,7 bombs 1
+say host 634 mark 1,10 freeze
+goal 1279 mark 1,10 freeze at 1,10
+then time 16
+goal 999 mark 3,6 items 1
+say host 1013
+goal 1001 mark 5,6 items 0
+goal 2258/631 mark 5,6 bombs 1
+goal 644 freeze safe
+then time 16
+goal 1000 mark 7,6 at 7,6
+goal 2259 mark 9,7 bombs 1
+goal 2260 mark 9,5 freeze bombs 2
+goal 644 freeze safe
+
+[J 1-2]
+start 0,4
+lives 0
+up PSBSBBBPSS
+hide PPPPPPPPPPPP
+pad 5,4
+dog 25 8,7 10,7
+
+[J 1-3]
+start 0,6
+lives 0
+up BPSPSSSBBSB
+hide PPPPPP BBBBB SSSSSS
+pad 6,8
+dog 25 7,4 7,9
+
+[J 2-1]
+start 6,0
+lives 1
+up PBPB PBPB PBPB PBPB PBPB PBPB PBPB
+hide PPPPPPPPPPPP
+pad 1,8 11,8 6,5 6,6
+dog 25 7,3 7,8
+dog 25 5,8 5,3
+say host 1040
+
+[J 2-2]
+start 0,0
+lives 0
+dog 25 2,5 2,7 4,7 2,7                   # what it does after 4,7 cannot be seen
+dog 25 6,4 6,2 4,2 4,4
+dog 25 10,6 8,6 8,4 10,4 10,2 8,2 8,4 8,6
+dog 25 10,10 8,10 8,7 6,7 8,7 8,10       # the same after 6,7
+
+[J 2-3]
+start 0,0
+lives 0
+dog 25 2,0 10,0 10,10 2,10
+dog 25 3,2 9,2
+dog 25 12,0 12,10
+dog 25 9,5 3,5
+dog 25 3,8 9,8
+
+[J 3-1]
+start 6,5
+lives 1
+up BBPPBB
+hide PPPPPPPPPPPP
+mega 20 1,1 1,9 11,9 11,1
+say host 1040
+
+[J 3-2]
+start 0,4
+lives 0
+way RRRRRR
+pad 0,5 0,5 2,1 2,9 0,5 12,5
+turret D 25 1 1,4 2,4 3,4 4,4 5,4 6,4 7,4 8,4 9,4 10,4 11,4
+mega 5 1,9 11,9
+mega 5 11,1 1,1
+
+[J 4-1]
+start 1,5
+lives 1
+exit 11,2
+up BBBPBBBPPPBPBBPPPBPBPPS
+hide -
+pad 0,2
+turret DLRU 25 3 3,2
+dog 25 11,6 4,6
+say host 1041
+
+[J 4-2]
+# The way of the third power-up is only visible for its first cells.
+start 4,10
+lives 0
+exit 11,4
+up SSS
+pad 8,8 7,9
+dog 0 9,3 9,5 11,5 9,5 9,7 8,7 9,7
+turret LR 28 8 5,5 7,8
+carry 1,2 1:2,2 1:2,3 1:3,3 1:2,3 1:2,2 1:1,2
+carry 1,5 1:2,5 1:2,6 1:2,5 1:1,5
+carry 1,8 1:2,8 1:3,8 1:2,8 1:1,8
+
+[J 5-1]
+start 2,5
+lives 1
+up PBBBP PP P BPBB B PBPP P BB BPBPB
+hide PPPPPPPPPPPPP BBBBBBBBBBB SS
+foe 10,5
+say pain 1042
+say host 1043
+say pain 1044
+
+[J 5-2]
+start 2,5
+lives 0
+up P BB P BB P
+foe 10,5 12,1
+
+[J 6-1]
+start 0,0
+time 120
+exit 12,5
+way UD RR DUUD LLLLR UDDUUUD LRRLR UDUDDUD LLLRL
+up BBBBSB
+say host 1045
+say pain 1046
+say host 1047
+say pain 1048
+say host 1049
+play
+goal 1249
+
+[J 7-1]
+start 0,0
+lives 1
+way DDD LR UUU
+up BPP BPBPB BPBPB
+hide PPPPPPPPPPPPP BBBBBBBBBBBBBBB SS
+foe 12,0 12,10
+say host 1050
+say pain 1051
+say host 1052
+
+[J 8-1]
+start 0,3
+time 90
+way LLLL
+up K
+hide K
+put K 0,1 0,8 0,10
+dog L 9,4
+dog L 9,6
+dog L 9,8
+play
+say host 868
+say host 869 mark 0,4
+goal 870 mark 0,4 items 3
+goal 2259 mark 1,4 bombs 1
+say host 873 freeze
+goal 2254/874 freeze safe
+then time 40
+goal 875
+
+[J 9-1]
+start 0,0
+lives 1
+way DUDUD UDUDU DUDUD
+up BB PP BB PPBP PBPP BB PP BB
+hide PPPPPPPPPPPP BBBBBBBBBBB
+foe 12,0 12,10
+say host 1053
+say pain 1054
+say host 1055
+
+[J 10-1]
+start 3,1
+lives 1
+exit 5,1
+up PBP BP PP BPB
+hide PPPPPPPPP BBBBBBBB SSS K
+pad 10,2 1,8 5,0
+dog 25 11,0 11,2 9,2 9,0
+dog 25 5,8 5,10 7,10 7,8
+say host 1056
+
+[J 11-1]
+start 6,10
+lives 1
+up BPPPBPPPBPPPB PPPPPPPPPP BPPPBPPPBPPPB
+hide PPPPPPPPPPPPPPPPP BBBB SSS
+pad 9,8 3,8 9,2 3,2
+foe 2,0 6,0 10,0
+say host 1057
+say pain 1058
+say host 1059
+
+[J 11-2]
+start 6,8
+lives 0
+way UD
+pad 6,5 12,0 0,10 12,0 0,10 6,5
+up PB BP BB  BB BBB PS  S BSS S  BBBSP  B SPS S  PB BPB SP  SP PP SS
+foe 6,2 4,4 8,4 4,6
+
+[J 12-1]
+start 8,10
+time 110
+up N
+hide PPPPPP BBBBBBB SSSSS NNNNNNNNNNN
+put N 5,0 7,0 3,5 5,5 7,5 9,5 5,8
+dog 25 0,0 0,2
+dog 25 0,10 0,8 2,8 2,10
+dog 25 11,8 11,9
+play
+say host 885 mark 7,8
+goal 886 mark 7,8 at 7,8
+goal 884 mark 8,8 at 8,8
+goal 2253 mark 8,8 bombs 1
+goal 2255/874 mark 11,8 safe
+goal 2255/874 mark 11,8 time 30
+goal 1252 time 80
+
+[J 13-1]
+start 1,3
+lives 1
+up BBBB BB p p p BB BBBB
+hide PPPPP BBBBBBBBBBBBBBBBB SSSS NNNNNNNN
+foe 11,3 1,6 11,6
+say pain 1060
+say host 1061
+say pain 1062
+
+[J 14-1]
+start 7,7
+time 110
+up T
+hide P
+put T 4,3 6,3 8,3
+dog 25 1,6 1,8
+dog 25 11,6 11,8
+dog 25 3,10 3,9 9,9 9,10
+play
+say host 877 mark 6,7
+say host 878 mark 6,7
+goal 879 mark 6,7 at 6,7
+goal 2253 mark 6,7 bombs 1
+goal 2256/874 mark 6,7 safe
+goal 884 mark 4,7 at 4,7
+goal 2257/874 thrown
+goal 2257/874 time 30
+goal 882 time 80
+
+[J 15-1]
+start 0,0
+lives 1
+up PBBB PPPP BBBP
+hide PPPPPPPPPPPP BBBBBBBBBB SSSSS TTTTTTT
+foe 12,0 0,10 12,10
+say host 1063
+say pain 1064
+say host 1065
+say pain 1066
+say host 1067
+
+[J 16-1]
+start 1,5
+time 90
+exit 12,5
+up P PP PP
+put ~ 2,5 6,4 6,6 9,4 10,4 9,5 10,5 9,6 10,6
+say host 1068
+play
+goal 1251
+
+[J 17-1]
+start 4,5
+lives 1
+up PP PP PP PbP PPP PP PPP bP PP PS PP
+hide PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP BBBBBB SSSS NNNN TTTT
+foe 4,1 8,5 4,9
+say pain 1069
+say host 1070
+say pain 1071
+say host 1072
+
+[J 18-1]
+start 2,4
+time 60
+exit 0,1
+up PPBB PP PSSP BB
+pad 6,7 5,7 2,7 6,10 10,7 7,7 7,3 5,3 6,3 3,3 9,3 6,3 7,3 10,3
+dog 0 12,10 0,10 0,0 12,0
+say host 1073
+
+[J 19-1]
+start 3,5
+lives 1
+way LRLR
+pad 3,5 9,5
+put ~ 6,2 5,4 7,4 5,6 7,6 6,8
+up PBP PBPBB BBBBBBPB PPBPPBBB BBB PPP PBB BBBBBBBB PPBPPBPB BBPBB PBP
+foe 9,0 9,5 9,10
+say host 1074
+say pain 1075
+
+[J 20-1]
+# 31 opponents, so that with the player there are 32, the most the game can handle. One is behind
+# the webcam in the recording (20,18) and two partly behind the chat (19,0 and 20,2): placed by
+# symmetry. The one at 12,2 is Major Pain, whose looks are not known to the mod.
+start 8,18
+lives 0
+foe 1,0 3,0 5,0 7,0 9,0 11,0 13,0 15,0 17,0 19,0
+foe 0,2 4,2 8,2 12,2 16,2 20,2
+foe 0,18 4,18 12,18 16,18 20,18
+foe 1,20 3,20 5,20 7,20 9,20 11,20 13,20 15,20 17,20 19,20
+say host 1076 1077
+say pain 1078
+say host 1079
+say pain 1080
+say host 1081
+
+[P 1-1]
+start 2,1
+lives 0
+up C
+dog 25 0,5 12,5
+dog 25 6,4 6,10
+dog 10 12,7 0,7
+dog L 12,10
+say host 1083 1084 1085 1086 1087
+
+[P 2-1]
+start 9,10
+time 120
+coins 10
+exit 7,5
+way LRRLLR
+pad 5,5 5,5
+up PBS BBbPS BBP PPPP SPP SSCPP PPP
+foe 3,0 9,0 3,10
+say host 1088
+say boom 1089
+say host 1090
+say boom 1091
+
+[P 3-1]
+start 0,5
+lives 0
+exit 12,6
+hornet L 6,5
+hornet L 10,5
+say host 1092 1093
+play
+goal 1254
+
+[P 4-1]
+start 1,0
+lives 0
+way RRLL
+up PPPPPBBBB BBBSSP SBBBBBBBS
+foe 9,0 1,10 9,10
+say boom 1094
+say host 1095
+say boom 1096
+
+[P 5-1]
+start 6,2
+time 90
+up C
+carry 6,0 1:0,0 1:0,2 1:4,2 1:4,4 1:0,4 1:0,6 1:4,6 1:4,8 1:0,8 1:0,10
+dog 25 1,10 5,10
+dog 30 9,1 9,9
+dog 10 12,4 12,6 10,6 10,4
+say host 1097
+
+[P 6-1]
+start 1,2
+time 120
+coins 12
+exit 6,5
+foe 11,2 1,8 11,8
+say host 1098 1099
+say boom 1100
+say host 1101
+
+[P 7-1]
+start 5,2
+lives 0
+exit 1,4
+way URR
+up NNN
+pad 1,1 1,10
+turret D 28 4 4,6 5,6 7,6 8,6
+dog 7 0,0 0,4 1,4 1,0
+dog 7 0,7 0,9 2,9 2,7
+hornet 10 10,0 10,3
+hornet 10 12,6 12,9
+say host 1102
+
+[P 8-1]
+start 6,9
+lives 0
+foe 1,2 6,0 11,2
+turret DLUR 20 3 4,5
+turret URDL 20 3 8,5
+say host 1103
+
+[P 9-1]
+start 0,5
+lives 0
+up PPP
+put d 8,4 8,5 8,6
+dog 20 5,1 5,9
+dog 10 10,3 12,3 12,6 10,6
+dog 10 10,7 12,7 12,10 10,10
+say host 1104
+
+[P 10-1]
+start 2,7
+time 160
+coins 12
+exit 6,5
+up ss
+foe 2,3 10,3 10,7
+say boom 1105
+say host 1106 1107
+say boom 1108
+
+[P 10-2]
+start 6,9
+time 160
+coins 12
+exit 6,10
+up KK
+foe 1,0 6,0 11,0 1,9
+
+[P 10-3]
+start 12,9
+time 160
+coins 12
+exit 0,0
+up PSSS B PBBS K SBSB B PBSS ? PSSS P SPPP
+foe 0,0 12,1 0,5 12,5 0,9
+
+[P 11-1]
+start 2,0
+lives 0
+exit 10,10
+way DDRRRD
+up S
+carry 2,4 1:2,6 4:10,6 2:10,9
+flip 2,3 DU 3
+flip 2,5 UD 3
+flip 5,6 RL 3
+flip 7,6 LR 3
+flip 9,6 RL 3
+turret D 10 3 4,3 8,3
+say host 1109
+
+[P 12-1]
+start 6,7
+lives 0
+foe 1,2 6,2 11,1
+turret DLUR 20 3 3,3
+turret URDL 20 3 9,7
+say boom 1110
+say host 1111
+say boom 1112
+
+[P 13-1]
+# The routes are visible up to 4,8. The way on from there and back is the rest of the loop
+# the corridors leave.
+start 11,7
+lives 0
+exit 1,1
+way UDDD R UDD
+dog 0 8,1 7,1 7,2 4,2 4,9 1,9 1,3 4,3 4,2 7,2 7,1
+dog 0 9,1 7,1 7,2 4,2 4,3 1,3 4,3 4,2 7,2 7,1 9,1 7,1 7,8 4,8 4,9 1,9 1,3 4,3 4,2 7,2 7,1
+dog 0 10,1 10,5 7,5 7,8 4,8 4,9 1,9 1,3 4,3 4,2 7,2 7,1
+say host 1113
+
+[P 14-1]
+# Nobody uses a pad in the recording. Their arrows point along the line to the exit.
+start 4,9
+time 160
+coins 15
+exit 6,5
+up PPPBS BPBS BSSPPS BSSB PBSBP
+pad 6,5 6,5 6,5 6,5
+foe 4,0 8,0 12,5
+say boom 1114 1115
+say host 1116
+say boom 1117
+say host 1118
+
+[P 15-1]
+start 0,5
+time 120
+exit 6,10
+up SSSSSSSSSSSSSSSSSSSSSS
+switch 2,5 . 6,4 6,6 H 5,5 7,5
+say host 1119
+
+[P 15-3]
+# All five switches belong together.
+start 0,0
+time 90
+exit 12,10
+turret RLUD 50 12 9,2 6,7
+switch 4,0+11,1+2,3+8,5+3,8 . 9,0 11,0 12,0 12,1 8,2 12,2 8,3 12,3 5,4 12,4 5,5 12,5 2,6 5,6 8,6 0,7 5,7 7,7 8,7 10,8 5,9 6,9 3,10 H 7,0 8,0 7,2 11,3 11,4 0,5 4,6 10,6 4,8 7,8 8,8 9,8 11,8 4,9 8,9 9,9 4,10 5,10 _ 6,0 5,2 11,2 6,4 6,5 6,6 4,7 11,7 12,7 6,8
+
+[P 16-1]
+start 2,9
+lives 0
+way UD
+put ~ 0,5 2,5 6,5 10,5 12,5
+foe 2,1 10,1 10,9
+say boom 1120
+say host 1121
+
+[P 16-2]
+start 8,9
+lives 0
+foe 4,0 8,0 0,5 4,10
+
+[P 17-1]
+# The switch on the right is never used in the recording, so it does nothing here. The
+# dog gets as far as 4,3 before it is blown up.
+start 5,0
+lives 0
+exit 12,9
+dog 0 0,3 12,3
+turret R 28 12 0,2 0,9
+switch 2,0 . 2,4 3,4 4,4
+switch 6,0 o 6,5 6,6 6,7 7,6 8,5 8,6 8,7 10,5 10,6 10,7
+switch 10,0
+say host 1122
+
+[P 18-1]
+start 1,9
+time 120
+coins 5
+exit 6,5
+way DRLU
+up SS
+foe 1,1 11,1 11,9
+flip 6,2 DU 5
+flip 4,5 RL 5
+flip 8,5 LR 5
+flip 6,8 UD 5
+say host 1123
+say boom 1124
+
+[P 19-1]
+# Seen: three of the four outer pads and three of the four switches. The last of each
+# mirrors the others.
+start 0,0
+time 150
+exit 6,5
+pad 12,0 12,10 0,0 0,10
+switch 2,2 >6,5 4,3
+switch 10,2 >6,5 8,3
+switch 2,8 >6,5 4,7
+switch 10,8 >6,5 8,7
+dog 10 1,1 3,1 3,3 1,3
+dog 10 9,7 11,7 11,9 9,9
+hornet 10 11,1 9,1 9,3 11,3
+hornet 10 1,9 3,9 3,7 1,7
+say host 1125
+
+[P 19-2]
+start 8,3
+time 90
+exit 10,3
+up K
+way D
+pad 4,5 8,3 4,5 4,5
+turret RL 33 8 2,4 10,6
+switch 9,7 _ 1,3 1,4 1,5 1,6 1,7 R 4,1 . 8,2
+switch 6,3 . 4,1 o 3,9 4,9 5,9 6,9 7,9 8,9 9,9
+switch 4,3 . 11,9
+switch 5,7 . 1,1
+switch 7,7 . 1,9
+switch 3,7 >5,1 6,5
+
+[P 20-1]
+start 6,10
+lives 0
+way DUDUDUDU UDUDUDUD
+up PSBPSPSP BPSBBPBP SCB PsP SXP SXP PPBBBSBS SPSBPBPB
+foe 6,0 2,0 10,0 14,0 2,10 10,10 14,10
+say host 1126
+say boom 1127
+say host 1128
+say boom 1129
+
+[D 8-1]
+# From a single screenshot. A box covers the top right, which is filled in to mirror the
+# left. A jump pad at 6,5 is left out, as nothing shows where it leads.
+start 6,9
+lives 0
+way UDU RL RL DUD
+up PBPSP PPSBS
+put ~ 2,2 10,2 2,5 4,5 8,5 10,5 2,8 10,8
+foe 0,1 6,1 12,1
+
+[D 9-3]
+# Kinds, places and most routes are visible; the routes on the left and in the middle at
+# the bottom are not, nor is the order of the power-ups.
+start 0,5
+lives 0
+up BPSS
+scorpion 12 2,1 2,0 1,0 3,0 2,0 2,2 1,2 3,2 2,2
+scorpion 12 6,2 7,2 7,0 5,0 5,2
+scorpion 12 9,1 11,1 11,0 11,1 9,1 9,0
+scorpion 12 3,8 2,8 2,10 1,10 1,9 3,9
+scorpion 12 6,9 5,9 7,9 6,9 6,8 6,10
+scorpion 12 10,10 11,10 11,9 9,9 9,8 10,8
+
+[R 7-3]
+# Approximate, from a few seconds of trailer: blocks, one-way tiles, robots and where they
+# were are visible; the start, the time and the robots' full routes are not. The one-way
+# tiles only lead into the middle, so the start cannot have been there.
+start 0,5
+time 90
+way DRLU
+up pN??
+put o 1,5 11,5 6,1 6,9
+dog 10 4,2 2,2 2,8 10,8 10,2
+dog 10 2,7 2,8 10,8 10,2 2,2
+dog 10 5,8 10,8 10,2 2,2 2,8
+dog 10 10,8 10,2 2,2 2,8
+snail 20 7,2 9,2
+snail 20 3,7 3,3
+grasshopper 10 12,7 12,10 12,0
+
+[R 9-2]
+start 1,5
+time 60
+gold 3,0 11,10 9,0 5,10 7,0
+exit 7,6
+up SS
+way DUD
+pad 1,5 1,5 1,5 1,5 1,5 1,5 1,5 1,5
+warp 0,5 12,5
+warp 9,10 7,4
+turret D 50 10 5,0 11,0
+turret U 60 10 7,10
+switch 0,1 L 6,1 . 4,1 10,1 11,1
+switch 0,3 U 5,3 o 8,3 11,3 . 2,3
+switch 0,7 D 5,7 U 9,7 ~ 7,7 . 3,7 11,7
+switch 0,9 >7,7 3,9 . 2,9
+
+[R 9-3]
+# Until the first switch is hit, both pads at the bottom only lead round in circles.
+start 6,10
+time 90
+gold 9,1 3,1 5,1 11,1 7,1
+exit 1,1
+up SS
+pad 6,10 6,10 6,10 6,10 6,10 11,3 2,4 6,2 11,1 9,1 6,10 6,10 9,3 5,3 10,2 1,3 10,6
+switch 2,8 >2,6 2,10 >6,6 10,10
+switch 6,8 >7,1 5,3 >5,1 9,3
+switch 10,8 >3,3 2,6 >3,1 3,3 >10,4 6,6 >1,1 10,4

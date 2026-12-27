@@ -1,0 +1,163 @@
+STEAM GUIDE DRAFT
+Each "#####" line starts a new field or section in Steam's guide editor.
+Copy only the text below it. The [tags] are Steam's own formatting.
+
+
+##### GUIDE TITLE
+
+Offline MOD: fix for "Could not connect to Blast Zone Server"
+
+
+##### GUIDE DESCRIPTION
+
+The servers are gone, so the game no longer gets past loading. This free, unofficial mod brings back Story Mode, local multiplayer, the shop, customization and progression on your own PC.
+
+
+##### SECTION 1 TITLE
+
+What this mod does
+
+##### SECTION 1 TEXT
+
+Blast Zone! Tournament asks its servers for data every time it starts, even for singleplayer. Since the servers went offline, it hangs on the loading screen or says "Could not connect to Blast Zone Server".
+
+This mod answers those requests on your own PC, so the game starts again.
+
+[h3]What works[/h3]
+[list]
+    [*]Story Mode, with all 4 worlds and 240 challenges
+    [*]Exhibition on all 283 maps, with bots and with friends on the same PC
+    [*]The shop, mystery boxes and character customization
+    [*]XP, levels, coins, achievements and your Single Player rank inside the game
+[/list]
+
+[h3]What doesn't work[/h3]
+[list]
+    [*]Online play: matchmaking, online ranks, leaderboards, friends and Steam invites
+    [*]Your old progress. It was stored on the servers, so you start from the beginning.
+[/list]
+
+You need the game in your Steam library. The mod does not contain the game.
+
+This is a fan project. It is not connected to Victory Lap Games.
+
+
+##### SECTION 2 TITLE
+
+Installation (Windows)
+
+##### SECTION 2 TEXT
+
+[olist]
+    [*]Open the [url=https://github.com/Smart123s/bzt_offline_mod/releases/latest]latest release on GitHub[/url] and download [b]version.dll[/b].
+    [*]In your Steam library, right-click the game and choose [b]Manage > Browse local files[/b].
+    [*]Copy [b]version.dll[/b] into the folder that opens, next to [b]BZ.exe[/b]. Don't rename it.
+    [*]Start the game from Steam as usual.
+[/olist]
+
+[b]To update[/b], close the game and replace version.dll with the new one. Your progress is kept.
+
+[b]To uninstall[/b], delete version.dll and bzt_offline.ini from the same folder. The mod doesn't change any of the game's own files.
+
+
+##### SECTION 3 TITLE
+
+Installation (Linux and Steam Deck)
+
+##### SECTION 3 TEXT
+
+Copy version.dll next to BZ.exe as described above. Then right-click the game in Steam, choose [b]Properties[/b], and enter this under [b]Launch Options[/b]:
+
+[code]WINEDLLOVERRIDES="version=n,b" %command%[/code]
+
+Without this, Proton uses its own version.dll and ignores the mod.
+
+
+##### SECTION 4 TITLE
+
+Is it safe? Why is it called version.dll?
+
+##### SECTION 4 TEXT
+
+It's right to be careful with DLL files from the internet, so here is what this one does.
+
+Windows has its own version.dll, which the game loads at every start. Windows looks in the game's folder first, so it finds the mod there and loads it with the game. The mod passes the original functions on to the real version.dll. This is why it only works under this exact name, and why no game files have to be changed.
+
+An antivirus program may be suspicious of any DLL that loads this way. If you would rather not trust the download, the full source code is on [url=https://github.com/Smart123s/bzt_offline_mod]GitHub[/url], and you can build the file yourself.
+
+
+##### SECTION 5 TITLE
+
+How close is it to the original?
+
+##### SECTION 5 TEXT
+
+The game files still contain every map layout, but much of the rest was only on the servers: where players and enemies start, which routes the robots walk, time limits and rewards. I rebuilt what I could from old gameplay videos.
+
+[h3]Story Mode[/h3]
+[list]
+    [*][b]58 of the 240 challenges[/b] are rebuilt from videos and one screenshot. These include the first star of every Jungle and Pirates stage. Some details in them are still guesses.
+    [*][b]The other 182[/b] have their original layout, but the enemies, starts, items and time limits are made up. This is most of Dance and Racing, and most second and third stars.
+[/list]
+
+[h3]Exhibition[/h3]
+[list]
+    [*]All maps and match options are the game's own.
+    [*]Starting positions come from the game files or from videos on most maps. On 24 large maps they are guesses.
+[/list]
+
+[h3]Progression[/h3]
+[list]
+    [*]XP, coins and mystery boxes follow what the videos show.
+    [*]Achievements have their original goals. They only count inside the game, not on Steam.
+[/list]
+
+The mod and the made-up parts were created with the help of AI (Claude Code). The [url=https://github.com/Smart123s/bzt_offline_mod/blob/master/docs/progress.md]full list[/url] shows what is original, rebuilt or made up.
+
+
+##### SECTION 6 TITLE
+
+Unlock everything (optional)
+
+##### SECTION 6 TEXT
+
+If you don't want to earn everything again, you can unlock it all:
+
+[olist]
+    [*]Start the game once with the mod, then close it.
+    [*]Open [b]bzt_offline.ini[/b] in the game's folder with Notepad.
+    [*]Change the line to [b]unlock_all=true[/b]
+    [*]Save the file and start the game.
+[/olist]
+
+This gives you all cosmetics, all Story stages, level 50 and 999,999 coins. Your real progress is not overwritten. Change it back to false to return to it.
+
+
+##### SECTION 7 TITLE
+
+Save files and problems
+
+##### SECTION 7 TEXT
+
+[b]Your progress[/b] is in this folder. Copy it to make a backup:
+[code]%USERPROFILE%\AppData\LocalLow\Victory Lap Games\BZ\OfflineSaves[/code]
+Each Steam account has its own file.
+
+[b]Still stuck, or found a bug?[/b] Leave a comment here or [url=https://github.com/Smart123s/bzt_offline_mod/issues]report it on GitHub[/url]. Say what you were doing and, for a level, which one, such as "Pirates 13-1". This log file helps too:
+[code]%USERPROFILE%\AppData\LocalLow\Victory Lap Games\BZ\bzt_offline.log[/code]
+It is replaced at every start, so copy it before you start the game again. It can contain your Steam ID and Windows user name, so look through it before posting it publicly.
+
+
+##### SECTION 8 TITLE
+
+Do you have old videos of the game?
+
+##### SECTION 8 TEXT
+
+Every old recording can make the mod more like the original. I'm mostly looking for:
+[list]
+    [*]Any Story stage in [b]Dance[/b] or [b]Racing[/b]
+    [*]The [b]second and third stars[/b] in any world
+[/list]
+
+Even a short clip or a single screenshot helps. Please post a link in the comments.

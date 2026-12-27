@@ -1,0 +1,156 @@
+# What can be seen of the multiplayer maps in recordings of the original game: where the
+# players start, where the one-way tiles point and where the jump pads lead.
+#
+# The small maps do not need this: the game still has their original data, see zones.rs. They
+# are here because the tests compare both. On the large maps without an entry the starts are
+# found by rule, see `pockets` in versus.rs, and directions and pads are made up.
+#
+# Number of the map in the game's files, its name, then the cells: column,row from the top
+# left, starting at 0. `c,c/r,r` stands for every combination. Fewer than eight starts mean
+# that fewer players took part or that something covered them. The mod then adds the opposite
+# cells, as nearly all of the original maps look the same after half a turn. `way` lists the
+# directions of all one-way tiles, row by row, and `pad` the landing cells of all jump pads.
+#
+# The arrow on a jump pad points exactly at its landing cell. How far it is was seen from
+# players landing. The pads of Military 19 and Race Track 1, and the directions of
+# Military 19, were not seen: they are those of Graveyard 14 and Jungle 11, which have the
+# same layouts and starts.
+
+15 Military 15 small: 2,1 6,1 10,1
+33 Pirate Ship 13 small: 2,1 11,2 2,4 10,6 1,8 10,9
+41 Race Track 1 small: 0,1 6,1 12,1 0,9 6,9 12,9
+44 Race Track 4 small: 0,0 6,0 12,0 0,10 6,10 12,10
+49 Race Track 9 small: 2,2 6,2 10,2 2,8 6,8 10,8
+58 Race Track 18 small: 5,0 7,0 0,5 12,5 way LRUULRDDLR
+61 Disco 1 small:   1,0 12,1 0,5 12,5 0,9 11,10
+67 Disco 7 small:   4,0 0,3 12,3 0,7 12,7 8,10
+73 Disco 13 small:  1,2 6,2 11,2
+81 Jungle 1 small:  0,1 6,1 12,1 0,9 6,9 12,9
+82 Jungle 2 small:  6,1 1,3 11,3 1,7 11,7 6,9
+83 Jungle 3 small:  1,1 11,1 3,5 9,5 1,9 11,9
+86 Jungle 6 small:  6,1 1,2 11,2 1,8 11,8 6,9
+90 Jungle 10 small: 6,1 1,3 11,3 1,7 11,7 6,9
+93 Jungle 13 small: 6,2 4,4 8,4 4,6 8,6 6,8 way UUDD
+95 Jungle 15 small: 0,3 6,3 12,3 0,7 6,7 12,7 way RLRLDDUURLRL
+104 Candyland 4 small:  0,2 6,2 12,2 0,8 6,8 12,8
+108 Candyland 8 small:  2,1 6,1 10,1 2,9 6,9 10,9
+121 Graveyard 1 small:  6,1 12,1 0,9 6,9
+128 Graveyard 8 small:  4,4 6,4 8,4 4,6 6,6 8,6 way UUURLDDD
+131 Graveyard 11 small: 2,1 6,1 10,1 2,9
+134 Graveyard 14 small: 3,3 9,3 3,5 9,5 3,7 9,7 way DDRLUU
+141 Military 1:     1,0 9,0 15,0 0,5 16,5 1,10 15,10
+144 Military 4:     1,0 15,0 1,4 15,4
+146 Military 6:     7,1 9,1 4,4 12,4 4,6 12,6 7,9 9,9
+147 Military 7:     4,0 12,0 0,4 16,4 0,6 16,6 4,10 12,10 pad 13,7 3,7 13,3 3,3
+148 Military 8:     2,1 8,1 14,1 11,4 5,6 2,9 8,9 14,9
+149 Military 9:     2,3 4,3 10,3 12,3 2,9 4,9 10,9 12,9 pad 7,6 16,10 16,10
+151 Military 11:    1,2 5,2 11,2 15,2 1,8 5,8 11,8 15,8 way RRRRRRLLLLLL
+152 Military 12:    0,1 16,1 5,2 11,2 5,8 11,8 0,9 16,9
+155 Military 15:    2,1 6,1 10,1 14,1 2,9 6,9 10,9 14,9
+156 Military 16:    2,1 6,1 10,1 14,1 2,9 6,9 10,9 14,9
+157 Military 17:    1,0 15,0 6,4 10,4 6,6 10,6 1,10 15,10
+158 Military 18:    4,3 12,3 2,5 6,5 10,5 14,5 4,7 12,7 way LLRR
+159 Military 19:    7,3 9,3 6,4 10,4 6,6 10,6 7,7 9,7 way DDUU pad 8,5 16,10 16,10 0,0 0,0 8,5
+160 Military 20:    4,2 6,2 10,2 12,2 4,8 6,8 10,8 12,8
+161 Pirate Ship 1:  1,0 6,0 10,0 15,0 1,10 6,10 10,10 15,10
+162 Pirate Ship 2:  2,0 8,0 14,0 4,5 12,5 2,10 8,10 14,10
+163 Pirate Ship 3:  2,2 5,2 11,2 14,2 2,8 5,8 11,8 14,8
+165 Pirate Ship 5:  2,0 14,0 2,4 14,4 2,6
+166 Pirate Ship 6:  1,1 5,1 11,1 15,1 1,9 5,9 11,9 15,9
+167 Pirate Ship 7:  2,1 6,1 10,1 14,1 2,9 6,9 10,9 14,9
+168 Pirate Ship 8:  1,0 15,0 5,3 11,3 5,7 11,7
+170 Pirate Ship 10: 0,1 8,1 16,1 1,4 15,6 0,9 8,9 16,9
+171 Pirate Ship 11: 6,1 10,1 1,2 15,2 1,8 15,8 6,9 10,9
+173 Pirate Ship 13: 0,1 5,0 11,0 16,1 0,9
+174 Pirate Ship 14: 1,1 8,1 15,1 1,5 15,5 1,9 8,9 15,9
+175 Pirate Ship 15: 1,0 6,0 10,0 15,0 1,10 6,10 10,10 15,10
+176 Pirate Ship 16: 1,0 15,0 1,3 15,3 1,7 15,7 1,10 15,10
+177 Pirate Ship 17: 4,2 6,2 10,2 12,2 4,8 6,8 10,8 12,8
+178 Pirate Ship 18: 0,8 2,8 4,8 6,8 10,8 12,8 14,8 16,8 pad 13,8 13,8 3,8 3,8 13,2 13,2 3,2 3,2
+179 Pirate Ship 19: 4,0 12,0 1,4 15,4 1,6 15,6 4,10 12,10
+180 Pirate Ship 20: 5,0 11,0 0,3 16,3 0,7 16,7 5,10 11,10 way RRLLRRLL
+181 Disco 1:        3,2 5,2 11,2 13,2 3,8 5,8 11,8 13,8 pad 7,5 9,5 16,10 0,10
+183 Disco 3:        3,2 5,2 11,2 13,2 3,8 5,8 11,8 13,8
+184 Disco 4:        1,0 15,0 1,3 15,3 1,7 15,7 1,10 15,10
+185 Disco 5:        1,0 15,0 6,2 10,2 6,8 10,8 1,10 15,10
+186 Disco 6:        1,0 15,0 8,1 1,4 15,6 8,9 1,10 15,10
+187 Disco 7:        5,1 11,1 1,3 15,3 1,7 15,7
+188 Disco 8:        6,1 10,1 0,2 16,2 0,8 16,8 6,9 10,9
+189 Disco 9:        7,2 9,2 5,4 11,4 5,6 11,6 7,8 9,8
+190 Disco 10:       1,0 7,0 11,0 15,4 0,8 5,10 9,10 15,10
+191 Disco 11:       3,0 13,0 8,1 1,5 15,5 8,9 3,10 13,10
+192 Disco 12:       6,0 10,0 0,3 16,3 0,7 16,7 6,10 10,10
+194 Disco 14:       1,0 15,0 1,3 15,3 1,7 15,7 1,10 15,10
+195 Disco 15:       7,1 9,1 2,4 14,4 2,6 14,6 7,9 9,9
+197 Disco 17:       2,1 6,1 10,1 14,1 2,9 6,9 10,9 14,9 pad 16,5 0,5 16,5 0,5
+198 Disco 18:       0,1 5,1 11,1 16,1 0,9
+199 Disco 19:       2,3 6,2 10,2 14,3
+200 Disco 20:       3,1 13,1 1,3 15,3 way RL
+201 Race Track 1:   4,1 1,4 1,6 4,9 way LLLLLLDURRRRDUDULLLLDURRRRRR pad 16,10 16,0
+203 Race Track 3:   7,0 9,0 0,3 16,3 0,7 16,7 pad 6,4 10,4 6,6 10,6
+204 Race Track 4:   1,1 6,1 10,1 15,1 6,9 10,9 15,9
+205 Race Track 5:   3,1 13,1 1,3 15,3 1,7 15,7 3,9 13,9
+207 Race Track 7:   2,2 6,2 10,2 14,2 2,8 6,8 10,8 14,8
+208 Race Track 8:   1,0 7,0 13,1 15,4 1,6 3,9 9,10 15,10
+210 Race Track 10:  4,1 8,1 12,1 1,5 15,5 4,9 8,9 12,9
+214 Race Track 14:  1,1 6,1 10,1 15,1 1,9 6,9 10,9 15,9
+215 Race Track 15:  3,2 6,2 10,2 13,2 3,8 6,8 10,8 13,8
+216 Race Track 16:  4,1 12,1 1,4 15,4 1,6 15,6 4,9 12,9
+217 Race Track 17:  1,0 5,0 11,0 15,0 1,10 5,10 11,10 15,10
+218 Race Track 18:  5,2 11,2 3,3 13,3 3,7 13,7 5,8 11,8 way DDRLUU
+219 Race Track 19:  0,1 8,1 16,1 0,5 16,5 0,9 8,9 16,9
+220 Race Track 20:  4,2 12,2 3,3 13,3 3,7 13,7 4,8 12,8
+221 Candyland 1:    1,1 5,1 11,1 15,1 1,9 5,9 11,9 15,9
+222 Candyland 2:    6,0 10,0 0,3 16,3 0,7 16,7 6,10 10,10
+223 Candyland 3:    1,0 15,0 1,3 15,3 1,7 15,7 1,10 15,10
+225 Candyland 5:    7,1 9,1 1,4 15,4 1,6 15,6 7,9 9,9
+226 Candyland 6:    1,2 6,2 10,2 15,2 1,8 6,8 10,8 15,8
+229 Candyland 9:    4,1 12,1 4,3 12,3
+230 Candyland 10:   0,1 8,1 16,1 0,5 16,5 0,9 8,9 16,9
+231 Candyland 11:   3,2 5,2 11,2 13,2 3,8 5,8 11,8 13,8 way DU pad 16,10 0,0
+232 Candyland 12:   6,2 10,2 2,4 14,4 2,6 14,6 6,8 10,8
+233 Candyland 13:   1,2 6,2 10,2 15,2 1,8 6,8 10,8 15,8
+234 Candyland 14:   1,2 5,2 11,2 15,2 1,8 5,8 11,8 15,8
+235 Candyland 15:   5,1 11,1 1,2 15,2 1,8 15,8 5,9 11,9
+236 Candyland 16:   2,1 14,1 6,3 10,3 6,7 10,7 2,9 14,9
+237 Candyland 17:   1,0 5,0 11,0 15,0 1,10 5,10 11,10 15,10
+238 Candyland 18:   6,1 10,1 1,2 15,2 1,8 15,8 6,9 10,9
+239 Candyland 19:   1,1 5,1 11,1 15,1 5,9
+240 Candyland 20:   3,2 13,2 5,3 11,3 5,7 11,7 3,8 13,8
+241 Jungle 1:       2,2 6,2 10,2 14,2 2,8 6,8 10,8 14,8
+242 Jungle 2:       1,0 15,0 5,2 11,2 5,8 11,8 1,10 15,10
+244 Jungle 4:       3,1 13,1 1,3 15,3 1,7 15,7 3,9 13,9 way UULRLRDD pad 7,4 9,4 7,6 9,6
+246 Jungle 6:       1,0 15,0 4,3 12,3 4,7 12,7 1,10 15,10
+247 Jungle 7:       1,1 6,1 10,1 1,9 6,9
+248 Jungle 8:       0,1 16,1 7,3 9,3 7,7 9,7 0,9 16,9
+249 Jungle 9:       3,1 13,1 1,3 15,3 1,7 15,7 3,9 13,9 way UULRDD pad 8,5 8,5 8,5 8,5
+250 Jungle 10:      1,3 5,3 11,3 15,3 1,7 5,7 11,7 15,7
+251 Jungle 11:      4,1 12,1 1,4 15,4 1,6 15,6 4,9 12,9 way LLLLLLDURRRRDUDULLLLDURRRRRR pad 16,10 16,0
+252 Jungle 12:      1,0 5,0 11,0 15,0 1,10 5,10 11,10 15,10 way DUDUUDDU
+253 Jungle 13:      0,1 5,1 11,1 16,1 0,9 5,9 11,9 16,9
+254 Jungle 14:      1,2 5,2 11,2 15,2 1,8 5,8 11,8 15,8
+256 Jungle 16:      5,1 11,1 1,3 15,3 1,7 15,7 5,9 11,9
+257 Jungle 17:      4,1 12,1 2,3 14,3 2,7 14,7 4,9 12,9
+258 Jungle 18:      0,1 6,1 10,1 16,1 0,9 6,9 10,9 16,9 way UUUDDD
+259 Jungle 19:      2,1 5,1 11,1 14,1 2,9 5,9 11,9 14,9
+261 Graveyard 1:    1,0 15,0 8,1 1,4 15,6 8,9 1,10 15,10
+262 Graveyard 2:    5,4 8,4 11,4 4,5 12,5 5,6 8,6 11,6
+263 Graveyard 3:    0,0 8,0 16,0
+264 Graveyard 4:    2,1 14,1 1,2 pad 7,4 9,4 7,6 9,6
+265 Graveyard 5:    3,1 7,1 9,1 13,1 3,9 7,9 9,9 13,9
+266 Graveyard 6:    4,2 6,2 10,2 12,2 4,8 6,8 10,8 12,8
+267 Graveyard 7:    1,2 4,2 12,2 1,8 4,8 12,8
+268 Graveyard 8:    1,1 5,1 11,1 15,1 1,9 5,9 11,9 15,9
+269 Graveyard 9:    2,1 14,1 1,2 15,2 1,8 15,8 2,9 14,9 pad 8,5 8,5 8,5 8,5
+271 Graveyard 11:   4,1 12,1 0,3 16,3 0,7 16,7 4,9 12,9
+272 Graveyard 12:   2,1 5,1 11,1 14,1 2,9 5,9 11,9 14,9
+273 Graveyard 13:   2,1 8,1 14,1 4,5 12,5 2,9
+274 Graveyard 14:   7,3 9,3 6,4 10,4 6,6 10,6 7,7 9,7 way DDUU pad 8,5 16,10 16,10 0,0 0,0 8,5
+275 Graveyard 15:   4,1 12,1 1,2 15,2 1,8 15,8 4,9 12,9
+277 Graveyard 17:   1,1 6,1 10,1 15,1 1,9 6,9 10,9 15,9
+278 Graveyard 18:   3,2 6,2 10,2 13,2 3,8 6,8 10,8 13,8
+279 Graveyard 19:   2,3 4,3 12,3 14,3 2,7 4,7 12,7 14,7 way DLRU pad 16,10 0,0
+280 Graveyard 20:   3,3 5,3 11,3 13,3 3,7 5,7 11,7 13,7 pad 12,9 12,1
+281 Jungle 1 large: 0,3,6,9,11,14,17,20/0,3,17,20
+282 Jungle 2 large: 1,3,5,7,9,11,13,15,17,19/0,20 0,4,8,12,16,20/2,18
+283 Jungle 3 large: 3,5,7,9,11,13,15,17/0,20 0,20/3,5,7,9,11,13,15,17

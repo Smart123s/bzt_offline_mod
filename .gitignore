@@ -1,0 +1,7 @@
+target/
+build/
+*.exe
+*.dll
+*.o
+bzt_save.json
+bzt_offline.log

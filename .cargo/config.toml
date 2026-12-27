@@ -1,0 +1,4 @@
+# Link the C runtime statically so version.dll has no dependencies of its own
+# (matters on Proton and on PCs without the Visual C++ redistributable).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
